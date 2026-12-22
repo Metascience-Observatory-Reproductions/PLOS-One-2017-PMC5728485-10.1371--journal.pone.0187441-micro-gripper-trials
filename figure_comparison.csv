@@ -1,0 +1,5 @@
+panel,gripper,printed,file_mean,file_sd,file_rounded,file_n,agrees
+"Fig 5 table, Average velocity (bl/s)",6-finger (980 um),2.6±0.6,2.6,0.6,2.6±0.6,15,yes
+"Fig 5 table, Average velocity (bl/s)",6-finger (250 um),2.4±0.2,2.3975,0.216,2.4±0.2,15,yes
+"Fig 5 table, Average velocity (bl/s)",6-finger (100 um),0.8±0.1,0.782,0.118,0.8±0.1,15,yes
+"Fig 5 table, Average velocity (bl/s)",2-finger (750 um),2.2±0.1,2.224,0.124,2.2±0.1,15,yes
