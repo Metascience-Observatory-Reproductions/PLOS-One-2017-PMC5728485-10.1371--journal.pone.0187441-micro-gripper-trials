@@ -169,7 +169,7 @@ def main():
         ok = abs(d) <= REL_TOL * max(1.0, abs(p))
         n_ok += ok
         n_exact += d == 0
-        worst = max(worst, abs(d) / max(1.0, abs(p)))
+        worst = max(worst, abs(d) / abs(p))
         per.setdefault(name, [0, 0, 0])
         per[name][0] += ok
         per[name][1] += d == 0

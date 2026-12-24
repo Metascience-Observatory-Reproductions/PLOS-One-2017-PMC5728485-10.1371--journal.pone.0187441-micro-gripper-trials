@@ -2,7 +2,7 @@
 
 **Summary**
 
-- All 160 values in the paper's raw-data file, S1 Raw Data (`pone.0187441.s003.mat`, 12 variables: average velocity, travelled path and drag coefficient for each of the four micro-grippers), equal the output of MATLAB's default random stream (`rng('default')`, `randn`). All 160 reproduce to within 2.5e-16 of their size; 133 are bit-identical.
+- All 160 values in the paper's raw-data file, S1 Raw Data (`pone.0187441.s003.mat`, 12 variables: average velocity, travelled path and drag coefficient for each of the four micro-grippers), equal the output of MATLAB's default random stream (`rng('default')`, `randn`). All 160 reproduce to within 4.1e-16 of their size; 133 are bit-identical.
 - Recipe: consecutive normal draws, standardised within each group to mean 0 and SD 1, then scaled to a round mean and SD: drag coefficients to the Table 1 values (0.04±0.01, 0.06±0.02, 0.37±0.03, 0.07±0.02); average velocities to 2.6±0.6, 2.3975±0.216, 0.782±0.118 and 2.224±0.124 body lengths/s, times the gripper's size in mm; travelled path, all 60 values together, to 216.7±30 body lengths, times the size in mm.
 - The paper calls the file "The raw data leading to the results presented in the paper", and its data availability statement points to the Supporting Information files. It does not say that any values were simulated.
 - The summaries the paper prints follow from the recipe's constants. Each drag column's mean and SD equal Table 1 exactly. The pooled travelled path is exactly the Discussion's "216.7±30 bl". The velocity means and SDs, rounded, are the Fig 5 table's average velocities.
@@ -50,7 +50,7 @@ Findings discussed in this README file are presented for informational purposes 
    DragCoeff100             draws 405-414: 10 of 10 reproduced (2 bit-identical)
    DragCoeff750             draws 415-424: 10 of 10 reproduced (3 bit-identical)
 
-   largest relative |published - generated|: 2.5e-16
+   largest relative |published - generated|: 4.0e-16
    bit-identical: 133 of 160
    160 of 160 values reproduced.
    ```
