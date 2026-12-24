@@ -5,7 +5,7 @@ https://doi.org/10.1371/journal.pone.0187441, from MATLAB's default random strea
 
 One stream of standard normal draws, z = randn(425, 1) after rng('default') (the Mersenne
 Twister seeded with 5489; MATLAB's ziggurat transform for randn), is read in order.  Each group of
-draws is standardised to mean 0 and SD 1 (sample SD, n - 1) and then scaled to a round mean and SD:
+draws is standardised to mean 0 and SD 1 (sample SD, n - 1) and then scaled to a chosen mean and SD:
 
   draws (0-based) variable                 recipe
   105-119         AvgTestVelocity980_mm    0.98 * (2.6 + 0.6 * zs)        (2.6 +- 0.6 bl/s, x 0.98 mm)

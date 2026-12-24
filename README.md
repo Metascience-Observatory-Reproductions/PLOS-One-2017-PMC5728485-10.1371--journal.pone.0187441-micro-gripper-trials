@@ -3,7 +3,7 @@
 **Summary**
 
 - All 160 values in the paper's raw-data file, S1 Raw Data (`pone.0187441.s003.mat`, 12 variables: average velocity, travelled path and drag coefficient for each of the four micro-grippers), equal the output of MATLAB's default random stream (`rng('default')`, `randn`). All 160 reproduce to within 4.1e-16 of their size; 133 are bit-identical.
-- Recipe: consecutive normal draws, standardised within each group to mean 0 and SD 1, then scaled to a round mean and SD: drag coefficients to the Table 1 values (0.04±0.01, 0.06±0.02, 0.37±0.03, 0.07±0.02); average velocities to 2.6±0.6, 2.3975±0.216, 0.782±0.118 and 2.224±0.124 body lengths/s, times the gripper's size in mm; travelled path, all 60 values together, to 216.7±30 body lengths, times the size in mm.
+- Recipe: consecutive normal draws, standardised within each group to mean 0 and SD 1, then scaled to a chosen mean and SD: drag coefficients to the Table 1 values (0.04±0.01, 0.06±0.02, 0.37±0.03, 0.07±0.02); average velocities to 2.6±0.6, 2.3975±0.216, 0.782±0.118 and 2.224±0.124 body lengths/s, times the gripper's size in mm; travelled path, all 60 values together, to 216.7±30 body lengths, times the size in mm.
 - The paper calls the file "The raw data leading to the results presented in the paper", and its data availability statement points to the Supporting Information files. It does not say that any values were simulated.
 - The summaries the paper prints follow from the recipe's constants. Each drag column's mean and SD equal Table 1 exactly. The pooled travelled path is exactly the Discussion's "216.7±30 bl". The velocity means and SDs, rounded, are the Fig 5 table's average velocities.
 
@@ -92,7 +92,7 @@ rng('default');                      % Mersenne Twister, seed 5489 (same as rng(
 z = randn(425, 1);                   % draws 1-425 (1-based)
 
 % Average velocity (mm/s) = size (mm) x velocity in body lengths/s;
-% each group of 15 draws is standardised and scaled to a round mean and SD in bl/s
+% each group of 15 draws is standardised and scaled to a chosen mean and SD in bl/s
 x = z(106:120);                      % 6-finger 980 um: 2.6 +- 0.6 bl/s
 zs = (x - mean(x)) / std(x);
 AvgTestVelocity980_mm = 0.98*2.6 + 0.98*0.6*zs;
@@ -143,7 +143,7 @@ zs = (x - mean(x)) / std(x);
 DragCoeff750 = 0.07 + 0.02*zs;
 ```
 
-- **Distributions.** Every variable is normal draws rescaled so that its sample mean and SD (n − 1) take a chosen value exactly. Because each group is standardised first, a straight fit `value = a + b·z` gives non-round `a` and `b`; that is what the screen reported (for example `0.0403335873 + 0.0102888451·z` for `DragCoeff980`). The standardised form has round constants (`checks.py` items 2–5).
+- **Distributions.** Every variable is normal draws rescaled so that its sample mean and SD (n − 1) take a chosen value exactly. Because each group is standardised first, a straight fit `value = a + b·z` gives non-round `a` and `b`; that is what the screen reported (for example `0.0403335873 + 0.0102888451·z` for `DragCoeff980`). The standardised form has the chosen means and SDs as its constants (`checks.py` items 2–5).
 - **Units.** Velocity and path are scaled in body lengths and then multiplied by the gripper's size in mm (0.1, 0.25, 0.75, 0.98). The multiplication order in the code above gives the most bit-identical values. Drag coefficients have no unit.
 - **Stream positions.** One run of the stream, in this order: velocities of the 980 and 750 µm grippers (draws 105–134, 0-based), 30 unused draws, velocities of the 100 and 250 µm grippers (165–194), 60 unused draws, the 60 travelled paths (255–314), 70 unused draws, the four drag columns (385–424). The 105 draws before the first block are not in the file either.
 - **Counts.** Velocity and path have 15 values per gripper and drag 10, while the Methods say "Ten experiments are performed for each of the four different designs" (`checks.py` item 6).

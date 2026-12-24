@@ -79,7 +79,7 @@ for name, start, cnt, *_ in VELOCITY + [(d[0], d[1], d[2]) for d in DRAG]:
     print(f"   {name:24s} draws {start}-{start + cnt - 1}: raw draws mean {x.mean():+.3f}, SD {sd(x):.3f}")
 x = z[PATH_START:PATH_START + 60]
 print(f"   TravelledPath (all four)  draws {PATH_START}-{PATH_START + 59}: raw draws mean {x.mean():+.3f}, SD {sd(x):.3f}")
-print("   The file's values equal mean + SD x (z - mean(z)) / std(z) with round mean and SD (items 3-5),")
+print("   The file's values equal mean + SD x (z - mean(z)) / std(z) with a chosen mean and SD (items 3-5),")
 print("   so a straight fit value = a + b*z gives the non-round a and b that the screen reported.")
 
 # 3 -------------------------------------------------------------------------------------------
